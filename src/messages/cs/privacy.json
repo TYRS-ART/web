@@ -13,7 +13,7 @@
         "h": "Poptávka pronájmu",
         "p": [
           "Když vyplníš formulář na stránce Pronájem, dostaneme jméno, e-mail, telefon, případně organizaci a podrobnosti o akci. Použijeme je jen k vyřízení poptávky a k domluvě akce. Uchováváme je po dobu jednání a pak nejvýše tři roky kvůli případným dalším akcím, pokud nás nepožádáš o dřívější smazání.",
-          "Formulář odesíláme e-mailem přes službu Resend."
+          "Formulář odesíláme e-mailem přes službu Resend a jeho kopii ukládáme do našeho interního Slacku."
         ]
       },
       {

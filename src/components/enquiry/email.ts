@@ -55,16 +55,17 @@ export function enquiryEmail(enquiry: Enquiry) {
     .replace(/[\r\n]+/g, " ")
     .slice(0, 200);
 
-  const text = [
+  /** The enquiry itself, without the note about replying (also used for the Slack copy). */
+  const summary = [
     "Nová poptávka z formuláře na tyrs.art/pronajem",
     "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
     "",
     `${labels.message}`,
     enquiry.message || "—",
-    "",
-    "Odpovědí na tento e-mail odpovíte přímo tazateli.",
   ].join("\n");
+
+  const text = `${summary}\n\nOdpovědí na tento e-mail odpovíte přímo tazateli.`;
 
   const html = `<!doctype html>
 <html lang="cs"><body style="margin:0;padding:24px;background:#f3f1ea;font-family:Helvetica,Arial,sans-serif;color:#000">
@@ -84,5 +85,5 @@ ${rows
 </div>
 </body></html>`;
 
-  return { subject, text, html };
+  return { subject, text, html, summary };
 }
