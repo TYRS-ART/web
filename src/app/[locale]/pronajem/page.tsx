@@ -18,6 +18,12 @@ import { RENTAL_QUERY } from "@/sanity/queries/rental";
 /** Confirmed booking address (BRIEF §11), used when Settings has no email. */
 const CONTACT_EMAIL = "hello@tyrs.art";
 
+/**
+ * The space tiles section is hidden for now (owner's choice, 2026-12-05): spaces only fill
+ * the form's "Prostor" dropdown. Set to true to show the tiles again.
+ */
+const SHOW_SPACE_TILES = false;
+
 const getData = () => sanityFetch({ query: RENTAL_QUERY, tags: ["rentalPage", "space", "settings"] });
 
 export const generateMetadata = cleanMetadata(buildMetadata);
@@ -74,7 +80,7 @@ export default async function RentalPage({ params, searchParams }: PageProps<"/[
         </div>
       </section>
 
-      {spaces.length > 0 && (
+      {SHOW_SPACE_TILES && spaces.length > 0 && (
         <section
           id="prostory"
           aria-labelledby="prostory-title"
