@@ -13,7 +13,7 @@
         "h": "Rental enquiries",
         "p": [
           "When you fill in the form on the Rental page we receive your name, email, phone and, if you give them, your organisation and details of the event. We use them only to handle your enquiry and arrange the event. We keep them while we talk and then for at most three years in case of future events, unless you ask us to delete them sooner.",
-          "The form is sent by email through the Resend service."
+          "The form is sent by email through the Resend service, and a copy is kept in our internal Slack."
         ]
       },
       {

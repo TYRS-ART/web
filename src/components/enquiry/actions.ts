@@ -16,6 +16,7 @@ import {
   type EnquiryState,
   type EventType,
 } from "./fields";
+import { postEnquiryToSlack } from "./slack";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?[\d\s()./-]+$/;
@@ -30,7 +31,8 @@ const MAX_LENGTH: Partial<Record<EnquiryField, number>> = {
 };
 
 /**
- * Validates the rental enquiry and emails it to the booking address via Resend.
+ * Validates the rental enquiry and emails it to the booking address via Resend,
+ * then posts a copy to Slack when SLACK_ENQUIRY_WEBHOOK_URL is set.
  * Without RESEND_API_KEY / ENQUIRY_FROM it reports a failure, and the form points
  * the visitor to the email address instead. It never pretends to have sent anything.
  */
@@ -81,13 +83,13 @@ export async function sendEnquiry(_prev: EnquiryState, formData: FormData): Prom
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ENQUIRY_FROM;
-  const to = process.env.ENQUIRY_TO || "hello@tyrs.art";
+  const to = process.env.ENQUIRY_TO || "rental@tyrs.art";
   if (!apiKey || !from) {
     console.error("[enquiry] RESEND_API_KEY or ENQUIRY_FROM is not set; the enquiry was not sent.");
     return { status: "failed", values };
   }
 
-  const { subject, text, html } = enquiryEmail({
+  const { subject, text, html, summary } = enquiryEmail({
     name: values.name,
     organisation: values.organisation,
     email: values.email,
@@ -110,6 +112,8 @@ export async function sendEnquiry(_prev: EnquiryState, formData: FormData): Prom
     console.error("[enquiry] Sending failed:", error instanceof Error ? error.message : error);
     return { status: "failed", values };
   }
+
+  await postEnquiryToSlack(subject, summary);
 
   return { status: "success" };
 }
